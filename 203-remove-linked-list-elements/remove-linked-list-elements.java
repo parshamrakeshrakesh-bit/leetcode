@@ -8,24 +8,26 @@
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
+
 class Solution {
     public ListNode removeElements(ListNode head, int val) {
-        while(head!=null && head.val==val){
-            head=head.next;
+
+        while(head != null && head.val == val) {
+            head = head.next;
         }
-        ListNode temp=head;
-        ListNode prev=null;
-        while(temp!=null){
-            if(temp.val==val){
-                prev.next=temp.next;
-                temp=temp.next;
-                
+
+        ListNode temp = head;
+
+        while(temp != null && temp.next != null) {
+
+            if(temp.next.val == val) {
+                temp.next = temp.next.next;
             }
-            else{
-                prev=temp;
-                temp=temp.next;
+            else {
+                temp = temp.next;
             }
         }
+
         return head;
     }
 }
