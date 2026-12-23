@@ -17,7 +17,7 @@ class Solution {
         ListNode prev=null;
         while(temp!=null){
             if(temp.val==val){
-                prev.next=prev.next.next;
+                prev.next=temp.next;
                 temp=temp.next;
                 
             }
